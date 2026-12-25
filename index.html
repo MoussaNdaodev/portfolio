@@ -10,12 +10,33 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://moussandao.dev/">
+  <meta property="og:title" content="Moussa Ndao — Développeur Mobile · Flutter · Full Stack">
+  <meta property="og:description" content="Portfolio de Moussa Ndao, développeur Mobile Flutter et Full Stack spécialisé en Flutter, Laravel et Angular.">
+  <meta property="og:image" content="https://moussandao.dev/photo-moussa.jpg">
+  <link rel="alternate" hreflang="fr" href="https://moussandao.dev/?lang=fr">
+  <link rel="alternate" hreflang="en" href="https://moussandao.dev/?lang=en">
+  <link rel="alternate" hreflang="x-default" href="https://moussandao.dev/">
   <title>Moussa Ndao — Développeur Mobile · Flutter · Full Stack</title>
   <script>
     (() => {
       const saved = localStorage.getItem('moussa-portfolio-theme');
       document.documentElement.dataset.theme = saved || 'dark';
       document.documentElement.classList.add('js');
+
+      // Langue : ?lang=fr|en, puis choix mémorisé, puis langues du navigateur
+      // (première préférence parmi fr/en ; anglais si aucune des deux).
+      const pick = value => (value === 'fr' || value === 'en' ? value : null);
+      let lang = pick(new URLSearchParams(location.search).get('lang'));
+      try { lang = lang || pick(localStorage.getItem('moussa-portfolio-lang')); } catch (e) {}
+      if (!lang) {
+        const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'fr'])
+          .map(code => String(code).toLowerCase().slice(0, 2));
+        lang = prefs.find(code => code === 'fr' || code === 'en') || 'en';
+      }
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.lang = lang;
     })();
   </script>
   <style>
@@ -154,6 +175,7 @@
     .icon-btn { width: 42px; aspect-ratio: 1; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); cursor: pointer; transition: transform .2s, border-color .2s, background .2s; }
     .icon-btn:hover { transform: translateY(-2px); border-color: var(--line-strong); }
     .icon-btn svg { width: 18px; }
+    .lang-btn { color: inherit; font-family: inherit; font-size: .74rem; font-weight: 800; line-height: 1; letter-spacing: .05em; }
     html[data-theme="light"] .sun, html[data-theme="dark"] .moon { display: none; }
     .menu-btn { display: none; }
     .nav-contact { padding: 11px 16px; border-radius: 12px; background: var(--lime); color: var(--lime-ink); font-size: .78rem; font-weight: 800; transition: transform .2s, box-shadow .2s; }
@@ -468,6 +490,7 @@
         <a href="#contact">Contact</a>
       </div>
       <div class="nav-actions">
+        <button class="icon-btn lang-btn" id="langToggle" type="button" aria-label="Switch to English" translate="no">EN</button>
         <button class="icon-btn" id="themeToggle" type="button" aria-label="Changer le thème">
           <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.7A8.6 8.6 0 1 1 11.3 3a6.8 6.8 0 0 0 9.7 9.7Z"/></svg>
           <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
@@ -614,9 +637,9 @@
             <div class="project-content"><h3>Saint Shoes</h3><span class="project-role">Développeur Frontend</span><p>Site e-commerce premium pour la vente de sneakers à Dakar, avec catalogue produits, panier et navigation fluide.</p><div class="project-tags"><span>React</span><span>Tailwind CSS</span><span>Framer Motion</span></div></div>
           </a>
 
-          <a class="project spotlight tilt-card" href="https://isep.vercel.app/" target="_blank" rel="noopener noreferrer" data-reveal>
+          <a class="project spotlight tilt-card" href="https://myisep.moussandao.dev" target="_blank" rel="noopener noreferrer" data-reveal>
             <div class="project-head"><span class="project-type">Éducation · Full Stack</span><span class="project-link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M8 7h9v9"/></svg></span></div><span class="project-symbol quad" aria-hidden="true">ISEP</span>
-            <div class="project-content"><h3>MyISEP</h3><span class="project-role">Développeur Full Stack</span><p>Plateforme de gestion des enseignements pour l'ISEP Abdoulaye Ly de Thiès : gestion des cours, des notes et des rôles (administration, départements, professeurs, apprenants).</p><div class="project-tags"><span>Laravel</span><span>React</span><span>TypeScript</span><span>MySQL</span></div></div>
+            <div class="project-content"><h3>MyISEP</h3><span class="project-role">Développeur Full Stack</span><p>Plateforme de gestion des enseignements pour l'ISEP Abdoulaye Ly de Thiès : emplois du temps, pointage des présences (y compris hors ligne), notes, bulletins et devoirs, avec des espaces dédiés à l'administration, aux départements, aux professeurs et aux apprenants.</p><div class="project-tags"><span>Laravel</span><span>React</span><span>TypeScript</span><span>MySQL</span><span>Docker</span></div></div>
           </a>
         </div>
       </div>
@@ -631,11 +654,13 @@
         <div class="journey">
           <article class="journey-item" data-reveal><div class="journey-date">2025 — Présent</div><div class="journey-content"><h3>Développeur Mobile Flutter</h3><span class="journey-place">MLouma · Dakar</span><p>Applications mobiles Flutter : XamSambay, ANCAR, Nawetane Social Solidaire et Réseaux AVECs. UI/UX, API, synchronisation hors ligne et publication sur les stores.</p></div></article>
           <article class="journey-item" data-reveal><div class="journey-date">Déc 2025 — Présent</div><div class="journey-content"><h3>Fondateur & Développeur Full Stack</h3><span class="journey-place">Ecosys IT Service</span><p>Conception et développement de solutions web et mobiles pour des clients, de l'analyse des besoins à la mise en production.</p></div></article>
-          <article class="journey-item" data-reveal><div class="journey-date">2024</div><div class="journey-content"><h3>Développeur PHP / Laravel</h3><span class="journey-place">Defar Sci · Rose Dieng Lab</span><p>Développement de l'application de gestion interne DefarFeedBack avec Laravel et Laravel API (logique métier, gestion des données, endpoints), améliorant de 30 % la rapidité des prises de décision. Coaching de 5 étudiants en PHP et JavaScript pour leurs mémoires de Licence.</p></div></article>
+          <article class="journey-item" data-reveal><div class="journey-date">Fév — Août 2024</div><div class="journey-content"><h3>Développeur PHP / Laravel</h3><span class="journey-place">Defar Sci · Rose Dieng Lab</span><p>Développement de l'application de gestion interne DefarFeedBack avec Laravel et Laravel API (logique métier, gestion des données, endpoints), améliorant de 30 % la rapidité des prises de décision. Coaching de 5 étudiants en PHP et JavaScript pour leurs mémoires de Licence.</p></div></article>
         </div>
         <div class="education-strip">
-          <article class="education" data-reveal><small>2025</small><strong>Licence 3 Informatique & Télécommunications</strong><span>ESMT — École Supérieure Multinationale des Télécommunications</span></article>
-          <article class="education" data-reveal style="--delay:70ms"><small>2022 — 2024</small><strong>DISEP — Major de promotion</strong><span>Diplôme Supérieur d'Enseignement Professionnel</span></article>
+          <article class="education" data-reveal><small>Janvier 2027</small><strong>Master M-ISI</strong><span>Prochaine étape de formation</span></article>
+          <article class="education" data-reveal style="--delay:70ms"><small>2025 — 2026</small><strong>Licence Télécommunications & Informatique</strong><span>Option Développement d'Applications Réparties · ESMT</span></article>
+          <article class="education" data-reveal style="--delay:140ms"><small>2022 — 2024</small><strong>DISEP — Major de la 11ᵉ promotion</strong><span>Développement d'applications web et mobiles · ISEP de Thiès</span></article>
+          <article class="education" data-reveal style="--delay:210ms"><small>Certifications</small><strong>FORCE-N · Meta · IBM</strong><span>Formation continue</span></article>
         </div>
       </div>
     </section>
@@ -674,6 +699,164 @@
     const profilePhoto = document.getElementById('profilePhoto');
     const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    // ── Langue (français / anglais) ──────────────────────────────────────────
+    // Le HTML est rédigé en français. Le dictionnaire ci-dessous associe chaque
+    // texte français à sa traduction : un texte absent du dictionnaire reste
+    // affiché tel quel (noms propres, technologies…).
+    const LANG_KEY = 'moussa-portfolio-lang';
+    const EN = {
+      "À propos": "About",
+      "Expertise": "Expertise",
+      "Projets": "Projects",
+      "Parcours": "Journey",
+      "Contact": "Contact",
+      "Parlons de votre projet": "Let's talk about your project",
+      "Navigation principale": "Main navigation",
+      "Accueil de Moussa Ndao": "Moussa Ndao — home",
+      "Changer le thème": "Toggle theme",
+      "Ouvrir le menu": "Open menu",
+      "Fermer le menu": "Close menu",
+      "Disponible pour de nouvelles opportunités": "Open to new opportunities",
+      "Développeur Mobile Flutter · Full Stack": "Flutter Mobile Developer · Full Stack",
+      "Je conçois et développe des applications mobiles et web performantes — de l'API à l'interface — avec une attention particulière à l'expérience utilisateur et à la qualité du code.": "I design and build fast mobile and web applications — from the API to the interface — with close attention to user experience and code quality.",
+      "Explorer mes projets": "Explore my projects",
+      "Télécharger mon CV": "Download my CV",
+      "Pikine, Dakar · Sénégal": "Pikine, Dakar · Senegal",
+      "Portrait graphique de Moussa Ndao": "Graphic portrait of Moussa Ndao",
+      "Portrait professionnel de Moussa Ndao": "Professional portrait of Moussa Ndao",
+      "Concevoir · Développer · Livrer": "Design · Build · Ship",
+      "Des applications fiables et agréables à utiliser": "Reliable applications that are a pleasure to use",
+      "Stack principale": "Main stack",
+      "Spécialité": "Speciality",
+      "Applications mobiles": "Mobile applications",
+      "Distinction": "Distinction",
+      "★ Major de promo DISEP": "★ Top of class, DISEP",
+      "Compétences principales": "Core skills",
+      "API REST": "REST API",
+      "La technique au service de": "Technology that serves",
+      "l'utilisateur.": "the user.",
+      "Je développe des solutions web et mobiles en gardant la même priorité : comprendre l'utilisateur, simplifier son parcours et construire une base technique saine.": "I build web and mobile solutions with one constant priority: understand the user, simplify their journey and lay a sound technical foundation.",
+      "« Une bonne application, c'est celle qu'on oublie tant elle est intuitive, et qu'on garde tant elle est utile. »": "“A good app is one you forget because it is so intuitive, and keep because it is so useful.”",
+      "Ma vision du développement": "My vision of software development",
+      "Actuellement": "Currently",
+      "Développeur Mobile chez MLouma.": "Mobile Developer at MLouma.",
+      "Applications Flutter pour l'agriculture, le social et le secteur public.": "Flutter apps for agriculture, the social sector and public services.",
+      "Mon approche": "My approach",
+      "Écouter": "Listen",
+      "Concevoir": "Design",
+      "Développer": "Build",
+      "Améliorer": "Improve",
+      "Une méthode en quatre temps, du cadrage du besoin à la mise en production : je commence par comprendre vos objectifs métier, je structure ensuite une architecture claire et adaptée, je développe avec rigueur et tests, puis j'itère en continu à partir des retours utilisateurs pour livrer un produit qui tient dans la durée.": "A four-step method, from scoping the need to going live: I start by understanding your business goals, then shape a clear, fitting architecture, build with rigour and tests, and keep iterating on user feedback to deliver a product that lasts.",
+      "Une stack complète, sans perdre le": "A complete stack, without losing",
+      "sens du produit.": "product sense.",
+      "Du mobile au backend, en passant par les API, les bases de données et le déploiement.": "From mobile to backend, through APIs, databases and deployment.",
+      "Des applications natives & performantes.": "Native, high-performance apps.",
+      "Conception d'applications Flutter multiplateformes, du prototype à la publication sur les stores, avec un soin particulier apporté au design et aux performances.": "Cross-platform Flutter apps, from prototype to store release, with particular care for design and performance.",
+      "Des API robustes & sécurisées.": "Robust, secure APIs.",
+      "Conception de services maintenables, sécurisés et pensés pour évoluer avec le produit.": "Maintainable, secure services designed to grow with the product.",
+      "Des interfaces claires & dynamiques.": "Clear, dynamic interfaces.",
+      "Des parcours cohérents, responsives et agréables sur tous les écrans.": "Consistent, responsive journeys that feel good on every screen.",
+      "04 · DONNÉES & DEVOPS": "04 · DATA & DEVOPS",
+      "De l'idée à la production.": "From idea to production.",
+      "Modélisation des données, intégrité et déploiement continu pour livrer sereinement.": "Data modelling, integrity and continuous deployment to ship with confidence.",
+      "Projets sélectionnés": "Selected projects",
+      "Des idées transformées en": "Ideas turned into",
+      "produits réels.": "real products.",
+      "Agriculture, social, e-commerce et mobilité : chaque projet répond à un problème concret, du mobile au web.": "Agriculture, social, e-commerce and mobility: each project solves a concrete problem, from mobile to web.",
+      "Agriculture · Application mobile": "Agriculture · Mobile app",
+      "Développeur Flutter · MLouma": "Flutter Developer · MLouma",
+      "Développeur Flutter": "Flutter Developer",
+      "Plateforme mobile mettant en relation producteurs et acheteurs du monde agricole : prix du marché, géolocalisation, commandes, espace administrateur et chatbot intelligent.": "Mobile platform connecting farmers and buyers: market prices, geolocation, orders, admin area and a smart chatbot.",
+      "Chatbot IA": "AI chatbot",
+      "Secteur public · Agriculture": "Public sector · Agriculture",
+      "Application mobile de diagnostic agricole pour l'Agence Nationale de Conseil Agricole et Rural : diagnostic, notation, recommandations, synchronisation hors ligne et cartographie interactive.": "Agricultural diagnosis app for Senegal's National Agency for Agricultural and Rural Advice (ANCAR): diagnosis, scoring, recommendations, offline sync and interactive maps.",
+      "Cartographie": "Mapping",
+      "Streaming · Événementiel": "Streaming · Events",
+      "Plateforme de streaming d'événements live et de matchs en direct : commentaires en temps réel (WebSocket), notifications push et achats de streaming.": "Streaming platform for live events and matches: real-time comments (WebSocket), push notifications and paid streams.",
+      "Notifications push": "Push notifications",
+      "Secteur associatif": "Non-profit sector",
+      "Application de gestion des Associations Villageoises d'Épargne et de Crédit : création d'AVECs, invitations de membres, vérification OTP et tableau de bord.": "Management app for village savings and loan associations (AVECs): group creation, member invitations, OTP verification and dashboard.",
+      "Sport · Application mobile": "Sport · Mobile app",
+      "Application mobile dédiée au club Stade de Mbour : actualités, suivi des matchs en direct et billetterie en ligne.": "Mobile app for the Stade de Mbour football club: news, live match tracking and online ticketing.",
+      "Billetterie": "Ticketing",
+      "Développeur Full Stack": "Full Stack Developer",
+      "Plateforme mettant en relation des automobilistes en panne avec des mécaniciens qualifiés selon leur localisation. Gestion des rôles, demandes d'assistance et notifications.": "Platform connecting stranded drivers with qualified mechanics nearby. Role management, assistance requests and notifications.",
+      "Développeur Frontend": "Frontend Developer",
+      "Site e-commerce premium pour la vente de sneakers à Dakar, avec catalogue produits, panier et navigation fluide.": "Premium e-commerce site selling sneakers in Dakar, with product catalogue, cart and smooth navigation.",
+      "Éducation · Full Stack": "Education · Full Stack",
+      "Plateforme de gestion des enseignements pour l'ISEP Abdoulaye Ly de Thiès : emplois du temps, pointage des présences (y compris hors ligne), notes, bulletins et devoirs, avec des espaces dédiés à l'administration, aux départements, aux professeurs et aux apprenants.": "Academic management platform for ISEP Abdoulaye Ly in Thiès: timetables, attendance check-in (including offline), grades, report cards and assignments, with dedicated spaces for administration, departments, teachers and students.",
+      "Voir Mlouma sur Google Play": "View Mlouma on Google Play",
+      "Voir ANCAR sur Google Play": "View ANCAR on Google Play",
+      "Voir Nawetane sur Google Play": "View Nawetane on Google Play",
+      "Voir RAS sur Google Play": "View RAS on Google Play",
+      "Voir Stade de Mbour sur Google Play": "View Stade de Mbour on Google Play",
+      "Apprendre, pratiquer, puis": "Learn, practise, then",
+      "transmettre.": "pass it on.",
+      "Une progression continue entre missions professionnelles, projets réels et formation technique.": "Steady progress through professional work, real projects and technical training.",
+      "2025 — Présent": "2025 — Present",
+      "Déc 2025 — Présent": "Dec 2025 — Present",
+      "Fév — Août 2024": "Feb — Aug 2024",
+      "Développeur Mobile Flutter": "Flutter Mobile Developer",
+      "Applications mobiles Flutter : XamSambay, ANCAR, Nawetane Social Solidaire et Réseaux AVECs. UI/UX, API, synchronisation hors ligne et publication sur les stores.": "Flutter mobile apps: XamSambay, ANCAR, Nawetane Social Solidaire and Réseaux AVECs. UI/UX, APIs, offline sync and store releases.",
+      "Fondateur & Développeur Full Stack": "Founder & Full Stack Developer",
+      "Conception et développement de solutions web et mobiles pour des clients, de l'analyse des besoins à la mise en production.": "Design and development of web and mobile solutions for clients, from requirements analysis to production.",
+      "Développeur PHP / Laravel": "PHP / Laravel Developer",
+      "Développement de l'application de gestion interne DefarFeedBack avec Laravel et Laravel API (logique métier, gestion des données, endpoints), améliorant de 30 % la rapidité des prises de décision. Coaching de 5 étudiants en PHP et JavaScript pour leurs mémoires de Licence.": "Built the internal management application DefarFeedBack with Laravel and Laravel API (business logic, data management, endpoints), making decision-making 30% faster. Coached 5 students in PHP and JavaScript for their Bachelor's theses.",
+      "Janvier 2027": "January 2027",
+      "Master M-ISI": "M-ISI Master's degree",
+      "Prochaine étape de formation": "Next step in my education",
+      "Licence Télécommunications & Informatique": "Bachelor's in Telecommunications & Computer Science",
+      "Option Développement d'Applications Réparties · ESMT": "Distributed Application Development track · ESMT",
+      "DISEP — Major de la 11ᵉ promotion": "DISEP — Top of the 11th class",
+      "Développement d'applications web et mobiles · ISEP de Thiès": "Web & mobile application development · ISEP Thiès",
+      "Certifications": "Certifications",
+      "Formation continue": "Continuing education",
+      "Disponible pour collaborer": "Available to collaborate",
+      "Créons quelque chose d'utile.": "Let's build something useful.",
+      "Une application mobile, une API, un produit web ou une architecture à structurer ? Échangeons sur votre besoin et imaginons la bonne solution.": "A mobile app, an API, a web product or an architecture to shape? Let's talk about your need and work out the right solution.",
+      "Démarrer une conversation": "Start a conversation",
+      "M'appeler": "Call me",
+      "Moussa Ndao · Pikine, Dakar – Sénégal": "Moussa Ndao · Pikine, Dakar – Senegal",
+      "Retour en haut": "Back to top"
+    };
+    const META = {"fr": {"title": "Moussa Ndao — Développeur Mobile · Flutter · Full Stack", "description": "Portfolio de Moussa Ndao, développeur Mobile Flutter et Full Stack spécialisé en Flutter, Laravel et Angular."}, "en": {"title": "Moussa Ndao — Mobile Developer · Flutter · Full Stack", "description": "Portfolio of Moussa Ndao, Flutter mobile and full stack developer specialised in Flutter, Laravel and Angular."}};
+    const langToggle = document.getElementById('langToggle');
+    const translate = (source, lang) => {
+      if (lang === 'fr') return source;
+      const en = EN[source.replace(/\s+/g, ' ').trim()];
+      return en === undefined ? source : source.match(/^\s*/)[0] + en + source.match(/\s*$/)[0];
+    };
+    const t = source => translate(source, root.dataset.lang);
+
+    const textNodes = [];
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: node => (!node.nodeValue.trim() || node.parentElement.closest('script, style, [translate="no"]')
+        ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    while (walker.nextNode()) textNodes.push({ node: walker.currentNode, source: walker.currentNode.nodeValue });
+    const attrNodes = [];
+    document.querySelectorAll('[aria-label]:not([translate="no"]), [alt]').forEach(el => {
+      ['aria-label', 'alt'].forEach(attr => el.hasAttribute(attr) && attrNodes.push({ el, attr, source: el.getAttribute(attr) }));
+    });
+
+    const applyLang = lang => {
+      root.lang = lang;
+      root.dataset.lang = lang;
+      textNodes.forEach(item => { item.node.nodeValue = translate(item.source, lang); });
+      attrNodes.forEach(item => item.el.setAttribute(item.attr, translate(item.source, lang)));
+      document.title = META[lang].title;
+      ['meta[name="description"]', 'meta[property="og:description"]'].forEach(sel => { document.querySelector(sel).content = META[lang].description; });
+      document.querySelector('meta[property="og:title"]').content = META[lang].title;
+      langToggle.textContent = lang === 'fr' ? 'EN' : 'FR';
+      langToggle.setAttribute('aria-label', lang === 'fr' ? 'Switch to English' : 'Passer en français');
+    };
+    applyLang(root.dataset.lang === 'en' ? 'en' : 'fr');
+    langToggle.addEventListener('click', () => {
+      const lang = root.dataset.lang === 'fr' ? 'en' : 'fr';
+      try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
+      applyLang(lang);
+    });
+
     addEventListener('load', () => setTimeout(() => loader.classList.add('done'), 350));
     setTimeout(() => loader.classList.add('done'), 1800);
     document.getElementById('year').textContent = new Date().getFullYear();
@@ -693,7 +876,7 @@
       const open = navLinks.classList.toggle('open');
       document.body.classList.toggle('menu-open', open);
       menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+      menuToggle.setAttribute('aria-label', t(open ? 'Fermer le menu' : 'Ouvrir le menu'));
     });
     navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       navLinks.classList.remove('open');
